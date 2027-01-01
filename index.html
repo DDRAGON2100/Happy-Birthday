@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>KASHISH — Happy Birthday | By Bhumi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #faf5ef;
+    --ink-soft: rgba(250, 245, 239, 0.86);
+    --ink-dim: rgba(250, 245, 239, 0.56);
+    --gold: #eac687;
+    --gold-hi: #ffebc2;
+    --hairline: rgba(255, 255, 255, 0.16);
+    --bg: #080607;
+    --font-hero: 'Oswald', Impact, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img {
+    image-orientation: from-image;
+  }
+
+  /* =========================================================================
+     1. MINIMAL TOP NAVBAR
+     ========================================================================= */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    height: calc(58px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) clamp(16px, 3vw, 40px) 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(180deg, rgba(8, 6, 7, 0.78) 0%, rgba(8, 6, 7, 0.18) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .brand strong {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.1;
+  }
+  .brand span {
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-top: 3px;
+  }
+
+  .nav-center {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.2vw, 30px);
+  }
+  .nav-link {
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 6px 0;
+    position: relative;
+    transition: color 0.25s ease;
+    white-space: nowrap;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-link:hover,
+  .nav-link.active { color: #fff; }
+  .nav-link.active::after { transform: scaleX(1); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .sound-pill {
+    background: rgba(12, 8, 9, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 7px 13px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    white-space: nowrap;
+  }
+  .sound-pill:hover {
+    border-color: var(--gold);
+    background: rgba(234, 198, 135, 0.16);
+  }
+  .sound-pill.is-on {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .sound-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.42);
+  }
+  .sound-pill.is-on .sound-dot {
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+  }
+
+  .progress-track {
+    position: fixed;
+    top: calc(58px + env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 91;
+    pointer-events: none;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #eac687, #f08a6c);
+    box-shadow: 0 0 10px rgba(234, 198, 135, 0.72);
+  }
+
+  /* =========================================================================
+     2. 100% FULL-SCREEN EDGE-TO-EDGE CINEMA STAGE (YOUTUBE FULLSCREEN STYLE)
+     ========================================================================= */
+  .cinema-stage {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg);
+    z-index: 1;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    will-change: clip-path, opacity;
+    pointer-events: none;
+    background: var(--bg);
+  }
+  .scene.is-active {
+    pointer-events: auto;
+  }
+
+  /* Full-Screen 100% Background Media Layer */
+  .media-full {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    will-change: transform;
+  }
+
+  .media-full img,
+  .media-full video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 2;
+    pointer-events: none; /* Prevents Edge Picture-in-Picture hover overlay */
+  }
+
+  /* Fallback Backdrop (Auto-hides once real file loads) */
+  .fallback-art {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: calc(20px + env(safe-area-inset-bottom)) 24px;
+  }
+  .fallback-glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0.45;
+    background: radial-gradient(ellipse at 68% 24%, rgba(255, 212, 160, 0.45), transparent 56%);
+  }
+  .file-chip {
+    position: relative;
+    z-index: 2;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: rgba(255, 244, 228, 0.85);
+    background: rgba(8, 6, 7, 0.62);
+    border: 1px solid rgba(234, 198, 135, 0.28);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  /* Subtle Bottom-Only Cinema Veil (Keeps full screen bright & clear!) */
+  .scene-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 6, 7, 0.34) 0%,
+      rgba(8, 6, 7, 0.02) 22%,
+      rgba(8, 6, 7, 0.04) 56%,
+      rgba(8, 6, 7, 0.82) 100%
+    );
+  }
+
+  /* =========================================================================
+     3. CLEAN EDITORIAL TEXT OVERLAY (SITS NEATLY AT BOTTOM)
+     ========================================================================= */
+  .scene-content {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    padding: calc(74px + env(safe-area-inset-top)) clamp(22px, 5vw, 68px) calc(36px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    will-change: transform, opacity;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .scene-content button {
+    pointer-events: auto;
+  }
+  body.clean-view .scene-content {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .hero-mega {
+    font-family: var(--font-hero);
+    font-size: clamp(3.0rem, 9.6vw, 8.8rem);
+    font-weight: 600;
+    line-height: 0.90;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 8px 34px rgba(0, 0, 0, 0.65);
+    margin-bottom: 16px;
+  }
+
+  .hero-bottom {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
+    padding-top: 16px;
+  }
+
+  .hero-desc {
+    max-width: 460px;
+    font-size: clamp(12.5px, 1.2vw, 14px);
+    line-height: 1.66;
+    color: var(--ink-soft);
+    font-weight: 300;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+  }
+
+  .hero-cues {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .unlock-hint {
+    background: rgba(234, 198, 135, 0.22);
+    border: 1px solid rgba(234, 198, 135, 0.52);
+    color: var(--gold-hi);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: opacity 0.35s ease, background 0.25s ease;
+  }
+  .unlock-hint:hover { background: rgba(234, 198, 135, 0.34); }
+  .unlock-hint.unlocked { display: none; }
+
+  .scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  }
+  .scroll-line {
+    width: 34px;
+    height: 1px;
+    background: var(--gold);
+    animation: cuePulse 1.8s ease-in-out infinite;
+  }
+  @keyframes cuePulse {
+    0%, 100% { transform: scaleX(0.42); opacity: 0.45; }
+    50% { transform: scaleX(1); opacity: 1; }
+  }
+
+  .editorial-block {
+    max-width: min(520px, 88vw);
+  }
+
+  .chapter-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-hi);
+    margin-bottom: 10px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  }
+  .chapter-meta::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .editorial-title {
+    font-family: var(--font-sans);
+    font-size: clamp(1.9rem, 4.2vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 12px;
+    text-shadow: 0 6px 28px rgba(0, 0, 0, 0.72);
+  }
+  .editorial-title em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.12em;
+    color: #fff5e6;
+  }
+
+  .editorial-body {
+    font-size: clamp(13px, 1.2vw, 14.5px);
+    font-weight: 300;
+    line-height: 1.68;
+    color: var(--ink-soft);
+    max-width: 440px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.82);
+  }
+
+  .finale-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .micro-btn {
+    background: rgba(10, 7, 8, 0.56);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+  .micro-btn:hover {
+    background: rgba(234, 198, 135, 0.24);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .micro-btn.primary {
+    background: #fff;
+    color: #120d0e;
+    border-color: #fff;
+  }
+  .micro-btn.primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* Side Rail & Counter */
+  .side-rail {
+    position: fixed;
+    right: clamp(10px, 1.8vw, 24px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .rail-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255, 255, 255, 0.32);
+    cursor: pointer;
+    transition: height 0.35s ease, background 0.35s ease;
+  }
+  .rail-dot.active {
+    height: 22px;
+    background: var(--gold);
+  }
+
+  .corner-counter {
+    position: fixed;
+    right: clamp(16px, 3vw, 40px);
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 80;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    color: rgba(255, 255, 255, 0.65);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+  }
+
+  /* =========================================================================
+     4. BHUMI'S BIRTHDAY NOTE OVERLAY
+     ========================================================================= */
+  .letter-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 160;
+    background: rgba(7, 4, 5, 0.90);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .letter-backdrop.open {
+    display: flex;
+    animation: fadeIn 0.35s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .letter-close {
+    position: fixed;
+    top: calc(18px + env(safe-area-inset-top));
+    right: 22px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .letter-close:hover { border-color: var(--gold); color: var(--gold); }
+
+  .letter-sheet {
+    max-width: min(600px, 92vw);
+    max-height: 78dvh;
+    overflow-y: auto;
+    padding: clamp(28px, 5vw, 46px);
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(28, 12, 16, 0.95), rgba(14, 10, 11, 0.96));
+    border: 1px solid rgba(234, 198, 135, 0.34);
+    box-shadow: 0 36px 96px rgba(0, 0, 0, 0.78);
+  }
+  .letter-sheet h3 {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(28px, 5vw, 40px);
+    color: var(--gold-hi);
+    margin: 10px 0 18px;
+    line-height: 1.1;
+  }
+  .letter-sheet p {
+    font-size: 14.5px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .letter-sig {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 25px;
+    color: #fff;
+  }
+
+  #scrollSpacer {
+    position: relative;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  @media (max-width: 820px) {
+    .nav-center { display: none; }
+    .side-rail { right: 8px; }
+    .scene-content { padding-bottom: calc(52px + env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- MINIMAL TOP NAVBAR -->
+  <header class="topbar">
+    <a class="brand" id="brandHome" aria-label="Return to top">
+      <strong id="brandName">KASHISH</strong>
+      <span id="brandSub">BIRTHDAY EDITION &middot; BY BHUMI</span>
+    </a>
+
+    <nav class="nav-center" id="topNav" aria-label="Chapters">
+      <button class="nav-link active" data-target="hero">Story</button>
+      <button class="nav-link" data-target="c1">Chapters</button>
+      <button class="nav-link" data-target="c2">Highlights</button>
+      <button class="nav-link" data-target="funny">Funny Memories</button>
+      <button class="nav-link" data-target="finale">Birthday Note</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="sound-pill" id="cleanViewBtn" title="Hide or Show Text Overlays">Hide Text</button>
+      <button class="sound-pill" id="soundToggleBtn" aria-label="Toggle Video Audio">
+        <span class="sound-dot"></span>
+        <span id="soundLabel">Sound Off</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- 100% FULL-SCREEN CINEMA STAGE -->
+  <main class="cinema-stage" id="cinemaStage"></main>
+
+  <!-- RIGHT EDGE CHAPTER RAIL + COUNTER -->
+  <aside class="side-rail" id="sideRail" aria-label="Scene Indicator"></aside>
+  <div class="corner-counter" id="cornerCounter">01 / 10</div>
+
+  <!-- BHUMI'S BIRTHDAY NOTE OVERLAY -->
+  <div class="letter-backdrop" id="letterModal" role="dialog" aria-modal="true">
+    <button class="letter-close" id="closeLetter">Close &times;</button>
+    <article class="letter-sheet">
+      <div class="chapter-meta">Happy Birthday From Bhumi</div>
+      <h3>Dear Kashish,</h3>
+      <p>
+        Wishing you the happiest birthday. Take a moment today to feel genuinely proud of yourself — not just for the big wins everyone sees, but for every quiet, stressful day you handled without losing your smile.
+      </p>
+      <p>
+        Having a friend like you — someone who brings real warmth, loyalty, and the best kind of laughter into ordinary days — means more than I say out loud. You make every room feel brighter just by being yourself.
+      </p>
+      <p>
+        In this brand-new year of your life, never shrink your dreams for smaller spaces. Back your instincts, protect your peace, chase the opportunities that excite you, and keep laughing just as loudly.
+      </p>
+      <p>
+        No matter where life takes us next, you will always have me in your corner cheering the loudest for your happiness and every win ahead.
+      </p>
+      <div class="letter-sig">Always proud of you, Bhumi</div>
+    </article>
+  </div>
+
+  <!-- SCROLL DRIVER -->
+  <div id="scrollSpacer"></div>
+
+<script>
+/* ============================================================================
+   CONFIG — 100% FULL-SCREEN EDGE-TO-EDGE BACKGROUND FOR ALL PHOTOS & VIDEOS
+   ----------------------------------------------------------------------------
+   • ALL your saved file names stay 100% identical (photo1–6, video1–3, funny).
+   • `focal`: controls which vertical part stays centered on wide laptop screens:
+       "50% 25%" = keeps faces/upper body centered (default for photos)
+       "50% 50%" = dead center (default for videos)
+       "50% 10%" = shifts view higher up
+       "50% 70%" = shifts view lower down
+   • Unused slot? Simply change `active: true` to `active: false`.
+   ============================================================================ */
+const CONFIG = {
+  recipient: "KASHISH",
+  sender: "BHUMI",
+
+  chapters: [
+    /* --- HERO (PHOTO 1) --- */
+    {
+      active: true,
+      id: "hero",
+      type: "photo",
+      src: "images/photo1.jpg",
+      focal: "50% 28%",
+      layout: "hero",
+      transition: "none",
+      fallbackGrad: "linear-gradient(155deg, #4b121b 0%, #9e3d35 44%, #18090c 100%)",
+      heroTitle: "HAPPY BIRTHDAY KASHISH",
+      body: "From quiet resilience to unforgettable laughter — a full-screen birthday journey celebrating your light, our favorite memories, and the fearless year ahead. Made with love by Bhumi."
+    },
+
+    /* --- PHOTO 2 --- */
+    {
+      active: true,
+      id: "c1",
+      type: "photo",
+      src: "images/photo2.jpg",
+      focal: "50% 45%",
+      transition: "wipe-up",
+      fallbackGrad: "linear-gradient(145deg, #211413 0%, #7d4e34 52%, #110c0b 100%)",
+      tag: "THE FOUNDATION",
+      titleMain: "Every strong chapter begins in",
+      titleItalic: "quiet days.",
+      body: "Before the breakthroughs everyone applauds, there are ordinary days of showing up, learning, and holding your calm. You have already built a stronger base than you realize."
+    },
+
+    /* --- VIDEO 1 (FULL-SCREEN AUTO-PLAY WITH ITS OWN AUDIO) --- */
+    {
+      active: true,
+      id: "c2",
+      type: "video",
+      src: "videos/video1.mp4",
+      focal: "50% 50%",
+      transition: "wipe-left",
+      fallbackGrad: "linear-gradient(135deg, #331018 0%, #8e423d 48%, #130b10 100%)",
+      tag: "PURE RADIANCE",
+      titleMain: "One rare light, felt a",
+      titleItalic: "thousand times.",
+      body: "Some people walk into a room and shift the entire energy for the better without even trying."
+    },
+
+    /* --- PHOTO 3 --- */
+    {
+      active: true,
+      id: "c3",
+      type: "photo",
+      src: "images/photo3.jpg",
+      focal: "50% 60%",
+      transition: "fade",
+      fallbackGrad: "linear-gradient(160deg, #171214 0%, #684434 52%, #0e0a0a 100%)",
+      tag: "QUIET STRENGTH",
+      titleMain: "Courage that never",
+      titleItalic: "needs to shout.",
+      body: "Real strength lives in the hard weeks you walked through without losing your warmth, your standards, or your smile."
+    },
+
+    /* --- VIDEO 2 (FULL-SCREEN AUTO-PLAY WITH ITS OWN AUDIO) --- */
+    {
+      active: true,
+      id: "c4",
+      type: "video",
+      src: "videos/video2.mp4",
+      focal: "50% 50%",
+      transition: "wipe-up",
+      fallbackGrad: "linear-gradient(145deg, #2b131b 0%, #925646 48%, #110b0e 100%)",
+      tag: "YOUR RHYTHM",
+      titleMain: "Earned.",
+      titleItalic: "Then carried with grace.",
+      body: "Every new version of you keeps getting sharper, braver, and unmistakably brighter."
+    },
+
+    /* --- PHOTO 4 --- */
+    {
+      active: true,
+      id: "c5",
+      type: "photo",
+      src: "images/photo4.jpg",
+      focal: "50% 70%",
+      transition: "fade",
+      fallbackGrad: "linear-gradient(150deg, #1d212b 0%, #996a52 54%, #110e10 100%)",
+      tag: "REAL WARMTH",
+      titleMain: "Up close, the heart",
+      titleItalic: "always holds up.",
+      body: "Anyone can impress from a distance. What makes you unforgettable is how genuine, loyal, and steady you remain up close."
+    },
+
+    /* --- VIDEO 3 (Set active: false if not used) --- */
+    {
+      active: true,
+      id: "c6",
+      type: "video",
+      src: "videos/video3.mp4",
+      focal: "50% 50%",
+      transition: "wipe-right",
+      fallbackGrad: "linear-gradient(140deg, #291a15 0%, #a27854 50%, #120d0c 100%)",
+      tag: "GOLDEN HOURS",
+      titleMain: "Moments meant",
+      titleItalic: "to stay bright.",
+      body: "Keep collecting days that feel effortless, ambitious, and completely yours."
+    },
+
+    /* --- PHOTO 5 (Set active: false if not used) --- */
+    {
+      active: true,
+      id: "c7",
+      type: "photo",
+      src: "images/photo5.jpg",
+      focal: "50% 50%",
+      transition: "wipe-up",
+      fallbackGrad: "linear-gradient(155deg, #2f1f1a 0%, #9e7659 48%, #150f0d 100%)",
+      tag: "YOUR STANDARD",
+      titleMain: "A future chosen",
+      titleItalic: "without shrinking.",
+      body: "Protect your peace like gold, trust your instincts before self-doubt speaks, and step boldly into every room with your name on it."
+    },
+
+    /* --- FUNNY MEMORIES TOGETHER VIDEO (FULL-SCREEN AUTO-PLAY) --- */
+    {
+      active: true,
+      id: "funny",
+      type: "video",
+      src: "videos/funny.mp4",
+      focal: "50% 50%",
+      transition: "fade",
+      fallbackGrad: "linear-gradient(135deg, #32131d 0%, #9e544d 52%, #130b10 100%)",
+      tag: "FUNNY MEMORIES TOGETHER",
+      titleMain: "Loud laughs, kept",
+      titleItalic: "without a filter.",
+      body: "Because no quote hits harder than our uncut comedy, random chaos, and laughing until nothing else matters."
+    },
+
+    /* --- FINALE (PHOTO 6) --- */
+    {
+      active: true,
+      id: "finale",
+      type: "photo",
+      src: "images/photo6.jpg",
+      focal: "50% 30%",
+      transition: "wipe-up",
+      fallbackGrad: "linear-gradient(145deg, #331317 0%, #ad7446 48%, #0e0909 100%)",
+      tag: "HAPPY BIRTHDAY KASHISH",
+      titleMain: "From our first laugh to your",
+      titleItalic: "brightest year.",
+      body: "Here's to fearless goals, peaceful mornings, unexpected wins, and a friendship that never fades. Always cheering the loudest for you — Bhumi.",
+      isFinale: true
+    }
+  ]
+};
+
+/* ============================================================================
+   1. BUILD 100% FULL-SCREEN EDGE-TO-EDGE SCENES
+   ============================================================================ */
+const stage = document.getElementById('cinemaStage');
+const sideRail = document.getElementById('sideRail');
+const scrollSpacer = document.getElementById('scrollSpacer');
+const progressFill = document.getElementById('progressFill');
+const cornerCounter = document.getElementById('cornerCounter');
+const soundToggleBtn = document.getElementById('soundToggleBtn');
+const soundLabel = document.getElementById('soundLabel');
+const cleanViewBtn = document.getElementById('cleanViewBtn');
+
+document.getElementById('brandName').textContent = CONFIG.recipient;
+document.getElementById('brandSub').textContent = `BIRTHDAY EDITION · BY ${CONFIG.sender}`;
+
+const chapters = CONFIG.chapters.filter(c => c.active !== false);
+const totalScenes = Math.max(1, chapters.length);
+
+const sceneEls = [];
+const mediaEls = [];
+const contentEls = [];
+const videoEls = [];
+const railDots = [];
+
+function updateSpacerHeight() {
+  const perScene = Math.round(window.innerHeight * 1.25);
+  scrollSpacer.style.height = `${perScene * Math.max(1, totalScenes - 1) + window.innerHeight}px`;
+}
+updateSpacerHeight();
+window.addEventListener('resize', updateSpacerHeight);
+
+chapters.forEach((ch, idx) => {
+  const sec = document.createElement('section');
+  sec.className = 'scene' + (idx === 0 ? ' is-active' : '');
+  sec.style.zIndex = idx + 1;
+
+  // Full-Screen Background Media Container
+  const mediaFull = document.createElement('div');
+  mediaFull.className = 'media-full';
+
+  const fallback = document.createElement('div');
+  fallback.className = 'fallback-art';
+  fallback.style.background = ch.fallbackGrad;
+  fallback.innerHTML = `<div class="fallback-glow"></div><span class="file-chip">Add ${ch.src}</span>`;
+  mediaFull.appendChild(fallback);
+
+  let vidRef = null;
+  if (ch.type === 'video') {
+    const vid = document.createElement('video');
+    vid.src = ch.src;
+    vid.muted = true;
+    vid.loop = true;
+    vid.playsInline = true;
+    vid.disablePictureInPicture = true;
+    vid.setAttribute('playsinline', '');
+    vid.setAttribute('disablepictureinpicture', '');
+    vid.setAttribute('controlslist', 'nodownload noplaybackrate');
+    vid.preload = 'metadata';
+    vid.style.objectPosition = ch.focal || '50% 50%';
+    vid.onloadeddata = () => { fallback.style.display = 'none'; };
+    vid.onerror = () => { vid.style.display = 'none'; };
+    mediaFull.appendChild(vid);
+    vidRef = vid;
+  } else {
+    const img = document.createElement('img');
+    img.src = ch.src;
+    img.alt = ch.titleMain || ch.heroTitle || 'Birthday Memory';
+    img.loading = idx <= 1 ? 'eager' : 'lazy';
+    img.style.objectPosition = ch.focal || '50% 25%';
+    img.onload = () => { fallback.style.display = 'none'; };
+    img.onerror = () => { img.style.display = 'none'; };
+    if (img.complete && img.naturalWidth > 0) fallback.style.display = 'none';
+    mediaFull.appendChild(img);
+  }
+  sec.appendChild(mediaFull);
+
+  const shade = document.createElement('div');
+  shade.className = 'scene-shade';
+  sec.appendChild(shade);
+
+  const content = document.createElement('div');
+  content.className = 'scene-content';
+
+  if (ch.layout === 'hero') {
+    content.innerHTML = `
+      <h1 class="hero-mega">${ch.heroTitle}</h1>
+      <div class="hero-bottom">
+        <p class="hero-desc">${ch.body}</p>
+        <div class="hero-cues">
+          <button class="unlock-hint" id="heroSoundBtn">Tap Anywhere For Video Sound</button>
+          <div class="scroll-cue"><span>Scroll To Explore</span><span class="scroll-line"></span></div>
+        </div>
+      </div>
+    `;
+  } else {
+    const numPrefix = String(idx).padStart(2, '0');
+    const finaleHTML = ch.isFinale ? `
+      <div class="finale-actions">
+        <button class="micro-btn primary" id="openLetterBtn">Read Bhumi's Birthday Note &#8599;</button>
+        <button class="micro-btn" id="replayTopBtn">Back To Start &uarr;</button>
+      </div>
+    ` : '';
+
+    content.innerHTML = `
+      <div class="editorial-block">
+        <div class="chapter-meta">${numPrefix} &nbsp; ${ch.tag}</div>
+        <h2 class="editorial-title">${ch.titleMain} <em>${ch.titleItalic}</em></h2>
+        <p class="editorial-body">${ch.body}</p>
+        ${finaleHTML}
+      </div>
+    `;
+  }
+
+  sec.appendChild(content);
+  stage.appendChild(sec);
+
+  sceneEls.push(sec);
+  mediaEls.push(mediaFull);
+  contentEls.push(content);
+  videoEls.push(vidRef);
+
+  const dot = document.createElement('button');
+  dot.className = 'rail-dot' + (idx === 0 ? ' active' : '');
+  dot.title = ch.tag || 'Hero';
+  dot.setAttribute('aria-label', ch.tag || 'Hero');
+  dot.onclick = () => scrollToScene(idx);
+  sideRail.appendChild(dot);
+  railDots.push(dot);
+});
+
+/* ============================================================================
+   2. AUTOMATIC VIDEO SOUND UNLOCKER & CLEAN-VIEW TOGGLE
+   ============================================================================ */
+let videoSoundEnabled = false;
+let userManuallyMuted = false;
+
+function updateSoundUI() {
+  soundToggleBtn.classList.toggle('is-on', videoSoundEnabled);
+  soundLabel.textContent = videoSoundEnabled ? 'Sound On' : 'Sound Off';
+  const heroBtn = document.getElementById('heroSoundBtn');
+  if (heroBtn && videoSoundEnabled) heroBtn.classList.add('unlocked');
+}
+
+function enableVideoSound() {
+  videoSoundEnabled = true;
+  userManuallyMuted = false;
+  updateSoundUI();
+  const activeVid = videoEls[currentActiveIdx];
+  if (activeVid && activeVid.style.display !== 'none') {
+    activeVid.muted = false;
+    activeVid.volume = 1;
+    const p = activeVid.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }
+}
+
+function muteAllVideos() {
+  videoSoundEnabled = false;
+  userManuallyMuted = true;
+  updateSoundUI();
+  videoEls.forEach(v => { if (v) v.muted = true; });
+}
+
+soundToggleBtn.onclick = (e) => {
+  e.stopPropagation();
+  if (videoSoundEnabled) muteAllVideos();
+  else enableVideoSound();
+};
+
+cleanViewBtn.onclick = (e) => {
+  e.stopPropagation();
+  const isClean = document.body.classList.toggle('clean-view');
+  cleanViewBtn.classList.toggle('is-on', isClean);
+  cleanViewBtn.textContent = isClean ? 'Show Text' : 'Hide Text';
+};
+
+window.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('#soundToggleBtn') || e.target.closest('#cleanViewBtn')) return;
+  if (!videoSoundEnabled && !userManuallyMuted) enableVideoSound();
+}, { passive: true });
+
+window.addEventListener('keydown', (e) => {
+  if (!videoSoundEnabled && !userManuallyMuted && (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter')) {
+    enableVideoSound();
+  }
+});
+
+/* ============================================================================
+   3. SILKY 60FPS FULL-SCREEN SCROLL ENGINE
+   ============================================================================ */
+let smoothY = window.scrollY || 0;
+let currentActiveIdx = 0;
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const letterModal = document.getElementById('letterModal');
+
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+function easeOutCubic(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
+
+function scrollToScene(idx) {
+  const safe = clamp(idx, 0, totalScenes - 1);
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const targetY = (safe / Math.max(1, totalScenes - 1)) * maxScroll;
+  window.scrollTo({ top: targetY, behavior: 'smooth' });
+}
+
+function renderLoop() {
+  requestAnimationFrame(renderLoop);
+
+  const targetY = window.scrollY || 0;
+  smoothY += (targetY - smoothY) * (prefersReduced ? 1 : 0.09);
+  if (Math.abs(targetY - smoothY) < 0.05) smoothY = targetY;
+
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const norm = clamp(smoothY / maxScroll, 0, 1);
+  const progress = norm * Math.max(1, totalScenes - 1);
+
+  progressFill.style.width = `${norm * 100}%`;
+
+  const nearestIdx = clamp(Math.round(progress), 0, totalScenes - 1);
+  if (nearestIdx !== currentActiveIdx) {
+    currentActiveIdx = nearestIdx;
+    cornerCounter.textContent = `${String(nearestIdx + 1).padStart(2, '0')} / ${String(totalScenes).padStart(2, '0')}`;
+    railDots.forEach((d, i) => d.classList.toggle('active', i === nearestIdx));
+    updateTopNav(nearestIdx);
+  }
+
+  const modalOpen = letterModal.classList.contains('open');
+
+  for (let i = 0; i < totalScenes; i++) {
+    const ch = chapters[i];
+    const scene = sceneEls[i];
+    const media = mediaEls[i];
+    const content = contentEls[i];
+    const vid = videoEls[i];
+
+    const delta = progress - i;
+    const dist = Math.abs(delta);
+    scene.classList.toggle('is-active', i === nearestIdx);
+
+    if ((i > 0 && delta <= -1.02) || delta >= 1.15) {
+      scene.style.visibility = 'hidden';
+      if (vid && !vid.paused) { vid.pause(); vid.muted = true; }
+      continue;
+    }
+    scene.style.visibility = 'visible';
+
+    // Seamless Full-Screen Auto-Play + Clean Audio Handoff
+    if (vid && vid.style.display !== 'none') {
+      const inView = dist < 0.85 && !modalOpen;
+      if (inView) {
+        const wantSound = videoSoundEnabled && !userManuallyMuted && i === nearestIdx && dist < 0.52;
+        vid.muted = !wantSound;
+        if (wantSound) {
+          try { vid.volume = clamp(1 - dist * 1.85, 0.05, 1); } catch (e) {}
+        }
+        if (vid.paused) {
+          const p = vid.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } else if (!vid.paused) {
+        vid.pause();
+        vid.muted = true;
+      }
+    }
+
+    // Smooth Full-Screen Curtain Wipe & Dissolve Transitions
+    if (i === 0) {
+      scene.style.opacity = clamp(1 - Math.max(0, delta) * 0.65, 0, 1);
+      scene.style.clipPath = 'none';
+    } else {
+      const enter = easeOutCubic(clamp(delta + 1, 0, 1));
+      if (ch.transition === 'wipe-up') {
+        scene.style.clipPath = `inset(${(1 - enter) * 100}% 0% 0% 0%)`;
+        scene.style.opacity = 1;
+      } else if (ch.transition === 'wipe-left') {
+        scene.style.clipPath = `inset(0% 0% 0% ${(1 - enter) * 100}%)`;
+        scene.style.opacity = 1;
+      } else if (ch.transition === 'wipe-right') {
+        scene.style.clipPath = `inset(0% ${(1 - enter) * 100}% 0% 0%)`;
+        scene.style.opacity = 1;
+      } else {
+        scene.style.clipPath = 'none';
+        scene.style.opacity = enter;
+      }
+    }
+
+    // Subtle Cinema Push-In Zoom
+    const localSpan = clamp((delta + 1) / 2, 0, 1);
+    const scale = prefersReduced ? 1 : (1.0 + localSpan * 0.06);
+    media.style.transform = `scale(${scale})`;
+
+    // Editorial Text Lift & Fade
+    content.style.opacity = clamp(1 - dist * 1.8, 0, 1);
+    content.style.transform = prefersReduced ? 'none' : `translate3d(0, ${delta * -36}px, 0)`;
+  }
+}
+
+/* ============================================================================
+   4. NAVBAR, KEYBOARD & BIRTHDAY NOTE MODAL
+   ============================================================================ */
+const navButtons = Array.from(document.querySelectorAll('#topNav .nav-link'));
+
+function findChapterIndexById(targetId) {
+  const exact = chapters.findIndex(c => c.id === targetId);
+  if (exact !== -1) return exact;
+  if (targetId === 'finale') return totalScenes - 1;
+  return 0;
+}
+
+navButtons.forEach(btn => {
+  btn.onclick = () => scrollToScene(findChapterIndexById(btn.dataset.target));
+});
+
+function updateTopNav(sceneIdx) {
+  let activeBtn = navButtons[0];
+  navButtons.forEach(btn => {
+    const idx = findChapterIndexById(btn.dataset.target);
+    if (sceneIdx >= idx) activeBtn = btn;
+  });
+  navButtons.forEach(btn => btn.classList.toggle('active', btn === activeBtn));
+}
+
+document.getElementById('brandHome').onclick = () => scrollToScene(0);
+
+document.addEventListener('click', (e) => {
+  if (e.target.id === 'openLetterBtn') letterModal.classList.add('open');
+  if (e.target.id === 'replayTopBtn') scrollToScene(0);
+});
+
+document.getElementById('closeLetter').onclick = () => letterModal.classList.remove('open');
+letterModal.onclick = (e) => { if (e.target === letterModal) letterModal.classList.remove('open'); };
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    letterModal.classList.remove('open');
+  } else if (!letterModal.classList.contains('open')) {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); scrollToScene(currentActiveIdx + 1); }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); scrollToScene(currentActiveIdx - 1); }
+  }
+});
+
+cornerCounter.textContent = `01 / ${String(totalScenes).padStart(2, '0')}`;
+requestAnimationFrame(renderLoop);
+</script>
+</body>
+</html>
